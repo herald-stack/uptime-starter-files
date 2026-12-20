@@ -18,6 +18,8 @@ Open the folder for the version of Uptime Herald you run, for example `releases/
 
 The compose files in `releases/latest/` use the `latest` image tag instead, so they follow whichever version is newest.
 
+The newest version of Uptime Herald is 1.0.3.
+
 ## Documentation
 
 How to use each file is covered in the [documentation](https://uptimeherald.org/docs/).
@@ -29,4 +31,3 @@ Open an issue at [issues.uptimeherald.org](https://issues.uptimeherald.org).
 ## License
 
 Uptime Herald is licensed under the GNU Affero General Public License version 3. See `LICENSE`.
-

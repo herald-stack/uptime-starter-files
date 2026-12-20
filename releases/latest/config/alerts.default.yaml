@@ -39,10 +39,12 @@ alerts:
     # subject_prefix: "[Uptime Herald]" # optional, "[Uptime Herald]" by default
     # smtp_host: "smtp.example.com"
     # smtp_port: 587
-    # The SMTP username and password are not set here. Put SMTP_USER=... and SMTP_PASSWORD=...
-    # in your .env file.
+    # The SMTP username and password are not set here. Write them under a [label] in
+    # credentials.ini, with username and password, and name the label with credentials:
+    # credentials: "mail-login"         # credentials.ini: [mail-login] with username = ...
     # To set up email, uncomment from, smtp_host, and smtp_port above and fill in your
-    # values, then replace the "recipients: []" line below with a list like this one:
+    # values (and credentials, if your SMTP server needs a login), then replace the
+    # "recipients: []" line below with a list like this one:
     #   recipients:                         # one entry per group of people
     #     - to: ["you@example.com"]
     #       monitors: "all"                 # needed in each entry, unless tags is set
