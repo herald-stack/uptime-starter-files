@@ -39,9 +39,10 @@ alerts:
     # subject_prefix: "[Uptime Herald]" # optional, "[Uptime Herald]" by default
     # smtp_host: "smtp.example.com"
     # smtp_port: 587
-    # The SMTP username and password are not set here. Write them under a [label] in
-    # credentials.ini, with username and password, and name the label with credentials:
-    # credentials: "mail-login"         # credentials.ini: [mail-login] with username = ...
+    # The SMTP username and password are not set here. Write them in a file in
+    # credentials.d, named <label>.ini, with username and password lines, and name the
+    # label with credentials:
+    # credentials: "mail-login"         # credentials.d/mail-login.ini: username, password
     # To set up email, uncomment from, smtp_host, and smtp_port above and fill in your
     # values (and credentials, if your SMTP server needs a login), then replace the
     # "recipients: []" line below with a list like this one:
@@ -66,8 +67,8 @@ alerts:
   #   callmebot                                          depends on its channel (below)
   #
   # A setting that carries a token, a key, or a password is not written in this file. It is
-  # written in credentials.ini, under a label, and the alert names the label with
-  # credentials. These settings are:
+  # written in a file in credentials.d named <label>.ini, and the alert names the label
+  # with credentials. These settings are:
   #   discord, mattermost, rocketchat, slack, generic    url
   #   telegram                                           bot_token
   #   ntfy                                               username, password, and token
@@ -89,7 +90,7 @@ alerts:
   #
   # push_alerts:
   #   - type: discord
-  #     credentials: "discord-alerts"  # credentials.ini: [discord-alerts] with url = ...
+  #     credentials: "discord-alerts"  # credentials.d/discord-alerts.ini: url = ...
   #     enabled: true
   #     monitors: "all"
   #     # tags: ["critical"]  # or only monitors that have one of these tags
@@ -109,7 +110,7 @@ alerts:
   #   # telegram: a bot_token is digits, a colon, then letters, digits, hyphens, or
   #   # underscores. A chat_id is a number or the "@name" of a public channel or group.
   #   - type: telegram
-  #     credentials: "telegram-alerts"  # credentials.ini: bot_token = ...
+  #     credentials: "telegram-alerts"  # credentials.d/telegram-alerts.ini: bot_token = ...
   #     chat_id: "123456789"
   #     monitors: "all"
   #
@@ -119,7 +120,7 @@ alerts:
   #   # with no line breaks or tabs, and a token can't contain spaces either.
   #   - type: ntfy
   #     url: "https://ntfy.sh/your-topic"
-  #     # credentials: "ntfy-login"  # credentials.ini: username and password, or token
+  #     # credentials: "ntfy-login"  # credentials.d/ntfy-login.ini: username and password, or token
   #     # priority: default
   #     monitors: "all"
   #
@@ -130,7 +131,7 @@ alerts:
   #   # that are not ASCII, and is at most 128 characters.
   #   - type: callmebot
   #     phone: "+15551234567"
-  #     credentials: "callmebot-alerts"  # credentials.ini: api_key = ...
+  #     credentials: "callmebot-alerts"  # credentials.d/callmebot-alerts.ini: api_key = ...
   #     channel: "whatsapp"
   #     monitors: "all"
   #

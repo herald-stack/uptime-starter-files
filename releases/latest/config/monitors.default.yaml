@@ -42,7 +42,7 @@ monitors:
 #            https://uptimeherald.org/docs/hosts-urls/), verify_ssl (optional, true by
 #            default, false skips the certificate check), expected_status (optional, the
 #            one status code that counts as "up" instead of any 2xx result), credentials
-#            (optional, the label of a credential in credentials.ini)
+#            (optional, the label of a credential in credentials.d)
 #   tcp      host and port (both required, port 1 to 65535)
 #
 # A monitor can also override these settings from config.yaml for itself only:
