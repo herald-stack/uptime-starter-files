@@ -18,7 +18,7 @@ Open the folder for the version of Uptime Herald you run, for example `releases/
 
 The compose files in `releases/latest/` use the `latest` image tag instead, so they follow whichever version is newest.
 
-The newest version of Uptime Herald is 1.0.3.
+The newest version of Uptime Herald is 1.0.4.
 
 ## Documentation
 
