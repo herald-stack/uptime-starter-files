@@ -76,6 +76,13 @@ alerts:
   # A secret written in this file is a configuration error. This file can then be shared,
   # kept in version control, or edited by someone else without giving anything away.
   #
+  # Every entry needs a name, which warnings about the alert use to say which alert they
+  # are about. A name is at most 255 characters and can't be blank. It can't have a
+  # control character, such as a line break or a tab, or a space at either end, and it
+  # can't be used by another push alert (capitalization is ignored). A name that YAML
+  # would read as something other than text, such as a number like "1138", true, or
+  # null, needs quotes. A missing or invalid name is a configuration error.
+  #
   # Every entry needs a type, one of those listed above. An entry with no type, or a type
   # that isn't listed, such as a misspelled "discrod", is a configuration error. In this
   # case, the dashboard shows an error page, and monitoring doesn't start until it is
@@ -89,27 +96,32 @@ alerts:
   #   system: false     to not send system notices here (true by default)
   #
   # push_alerts:
-  #   - type: discord
+  #   - name: "Team Discord"
+  #     type: discord
   #     credentials: "discord-alerts"  # credentials.d/discord-alerts.ini: url = ...
   #     enabled: true
   #     monitors: "all"
   #     # tags: ["critical"]  # or only monitors that have one of these tags
   #
-  #   - type: mattermost
+  #   - name: "Team Mattermost"
+  #     type: mattermost
   #     credentials: "mattermost-alerts"
   #     monitors: "all"
   #
-  #   - type: rocketchat
+  #   - name: "Team Rocket.Chat"
+  #     type: rocketchat
   #     credentials: "rocketchat-alerts"
   #     monitors: "all"
   #
-  #   - type: slack
+  #   - name: "Team Slack"
+  #     type: slack
   #     credentials: "slack-alerts"
   #     monitors: "all"
   #
   #   # telegram: a bot_token is digits, a colon, then letters, digits, hyphens, or
   #   # underscores. A chat_id is a number or the "@name" of a public channel or group.
-  #   - type: telegram
+  #   - name: "Team Telegram"
+  #     type: telegram
   #     credentials: "telegram-alerts"  # credentials.d/telegram-alerts.ini: bot_token = ...
   #     chat_id: "123456789"
   #     monitors: "all"
@@ -118,7 +130,9 @@ alerts:
   #   # (if both are given, username and password are used). priority is min, low,
   #   # default, high, or max. username, password, and token are at most 255 characters
   #   # with no line breaks or tabs, and a token can't contain spaces either.
-  #   - type: ntfy
+  #   # The url can't contain a username or password. Write them in the credential.
+  #   - name: "Phone ntfy"
+  #     type: ntfy
   #     url: "https://ntfy.sh/your-topic"
   #     # credentials: "ntfy-login"  # credentials.d/ntfy-login.ini: username and password, or token
   #     # priority: default
@@ -129,26 +143,30 @@ alerts:
   #   # plus sign, the country code, and digits only (7 to 15 digits after the plus sign),
   #   # and signal also accepts a Signal UUID. An api_key can't contain spaces or characters
   #   # that are not ASCII, and is at most 128 characters.
-  #   - type: callmebot
+  #   - name: "WhatsApp alerts"
+  #     type: callmebot
   #     phone: "+15551234567"
   #     credentials: "callmebot-alerts"  # credentials.d/callmebot-alerts.ini: api_key = ...
   #     channel: "whatsapp"
   #     monitors: "all"
   #
-  #   - type: callmebot
+  #   - name: "Signal alerts"
+  #     type: callmebot
   #     phone: "+15551234567"
   #     credentials: "callmebot-alerts"
   #     channel: "signal"
   #     monitors: "all"
   #
-  #   - type: callmebot
+  #   - name: "Facebook alerts"
+  #     type: callmebot
   #     credentials: "callmebot-alerts"
   #     channel: "facebook"
   #     monitors: "all"
   #
   #   # generic: sends a JSON POST to the url with the fields monitor, status, response_ms,
   #   # error, and timestamp.
-  #   - type: generic
+  #   - name: "Webhook"
+  #     type: generic
   #     credentials: "webhook-alerts"
   #     monitors: "all"
 
