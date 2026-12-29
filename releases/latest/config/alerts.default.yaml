@@ -54,7 +54,8 @@ alerts:
     #       # system: false                 # optional, true by default
     recipients: []
 
-  # System notices (for example "your database is nearing end of support") are sent to
+  # System notices (for example "your database is nearing end of support" or "an alert channel
+  # is failing") are sent to
   # every enabled alert (each email recipients entry counts), except one that says
   # "system: false". If every enabled alert says "system: false", system notices are
   # delivered nowhere but the software logs. System notices are always written to the

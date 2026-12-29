@@ -38,11 +38,12 @@ monitors:
 # Settings for each type:
 #   ping     host (required), count (optional, number of pings per check, 1 by default,
 #            at most the timeout)
-#   http     url (required, must follow the URL rules at
-#            https://uptimeherald.org/docs/hosts-urls/), verify_ssl (optional, true by
-#            default, false skips the certificate check), expected_status (optional, the
-#            one status code that counts as "up" instead of any 2xx result), credentials
-#            (optional, the label of a credential in credentials.d)
+#   http     url (required unless the monitor's credential holds it, must follow the
+#            URL rules at https://uptimeherald.org/docs/hosts-urls/), verify_ssl
+#            (optional, true by default, false skips the certificate check),
+#            expected_status (optional, the one status code that counts as "up"
+#            instead of any 2xx result), credentials (optional, the label of a
+#            credential in credentials.d)
 #   tcp      host and port (both required, port 1 to 65535)
 #
 # A monitor can also override these settings from config.yaml for itself only:
